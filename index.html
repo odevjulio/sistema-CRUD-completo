@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskPro - Sistema de Gerenciamento de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="app-container">
+
+        <!-- HEADER SUPERIOR -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="sidebar-toggle" aria-label="Toggle sidebar">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-linecap="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="logo">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                            <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"></path>
+                        </svg>
+                        <span>TaskPro</span>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <div class="search-container">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="search" placeholder="Buscar tarefas..." class="search-input" aria-label="Buscar tarefas">
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="notification-btn" aria-label="Notificações">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">2</span>
+                    </button>
+
+                    <div class="profile-menu">
+                        <button class="profile-btn" aria-label="Menu de perfil">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%235B7CFA'/%3E%3Ccircle cx='20' cy='12' r='5' fill='white'/%3E%3Cpath d='M8 28c0-6.6 5.4-12 12-12s12 5.4 12 12v2H8z' fill='white'/%3E%3C/svg%3E" alt="Avatar do usuário" class="profile-avatar">
+                            <span class="profile-name">João Silva</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SIDEBAR LATERAL -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <button class="nav-item active" data-section="tasks">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Dashboard</span>
+                    </button>
+
+                    <button class="nav-item" data-section="tasks">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+                        </svg>
+                        <span>Todas as Tarefas</span>
+                    </button>
+
+                    <button class="nav-item" data-section="tasks">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="19" cy="12" r="1"></circle>
+                            <circle cx="5" cy="12" r="1"></circle>
+                        </svg>
+                        <span>Em Progresso</span>
+                    </button>
+
+                    <button class="nav-item" data-section="tasks">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span>Concluídas</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Outros</div>
+                    <button class="nav-item" data-section="settings">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m3.08 3.08l4.24 4.24M1 12h6m6 0h6m-1.78 7.78l-4.24-4.24m-3.08-3.08l-4.24-4.24"></path>
+                        </svg>
+                        <span>Configurações</span>
+                    </button>
+
+                    <button class="nav-item" data-section="help">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4M12 8h.01"></path>
+                        </svg>
+                        <span>Ajuda</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+        <main class="main-content">
+
+            <!-- SEÇÃO DASHBOARD -->
+            <section class="dashboard-section active" data-section-id="dashboard">
+                <div class="page-header">
+                    <div class="header-info">
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Bem-vindo de volta! Aqui está um resumo de suas tarefas.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" data-action="new-task">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                            </svg>
+                            Nova Tarefa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARDS DE RESUMO -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3 class="stat-label">Total de Tarefas</h3>
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-change positive">
+                            <span>↑</span> 3 novas esta semana
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3 class="stat-label">Pendentes</h3>
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                                <circle cx="5" cy="12" r="1"></circle>
+                            </svg>
+                        </div>
+                        <div class="stat-value warning">8</div>
+                        <div class="stat-change neutral">
+                            <span>•</span> Requer atenção
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3 class="stat-label">Concluídas</h3>
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-value success">16</div>
+                        <div class="stat-change positive">
+                            <span>↑</span> 67% de conclusão
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3 class="stat-label">Taxa de Conclusão</h3>
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-value">67%</div>
+                        <div class="stat-change positive">
+                            <span>↑</span> 10% acima da meta
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÚLTIMAS TAREFAS -->
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h2>Tarefas Recentes</h2>
+                        <a href="#" class="link-secondary">Ver todas</a>
+                    </div>
+
+                    <div class="tasks-list">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task-1" class="checkbox-input">
+                                <label for="task-1"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4 class="task-title">Revisar documento de requisitos</h4>
+                                <p class="task-description">Revisar e aprovar documento de requisitos do projeto A</p>
+                            </div>
+                            <div class="task-meta">
+                                <span class="badge badge-pending">Pendente</span>
+                                <span class="priority-label priority-high">Alta</span>
+                            </div>
+                            <div class="task-actions">
+                                <button class="btn-icon" title="Editar" data-action="edit-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                                <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task-2" class="checkbox-input" checked>
+                                <label for="task-2"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4 class="task-title completed">Implementar autenticação OAuth2</h4>
+                                <p class="task-description">Integrar autenticação OAuth2 no módulo de login</p>
+                            </div>
+                            <div class="task-meta">
+                                <span class="badge badge-completed">Concluída</span>
+                                <span class="priority-label priority-high">Alta</span>
+                            </div>
+                            <div class="task-actions">
+                                <button class="btn-icon" title="Editar" data-action="edit-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                                <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO DE TAREFAS -->
+            <section class="tasks-section" data-section-id="tasks">
+                <div class="page-header">
+                    <div class="header-info">
+                        <h1 class="page-title">Todas as Tarefas</h1>
+                        <p class="page-subtitle">Gerencie todas as suas tarefas em um único lugar</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" data-action="new-task">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                            </svg>
+                            Nova Tarefa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONTROLES DE FILTRO E BUSCA -->
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="search" placeholder="Buscar tarefas por título ou descrição..." class="search-field">
+                    </div>
+
+                    <div class="filter-group">
+                        <select class="filter-select" aria-label="Filtrar por status">
+                            <option value="">Todos os Status</option>
+                            <option value="pending">Pendente</option>
+                            <option value="in-progress">Em Progresso</option>
+                            <option value="completed">Concluída</option>
+                        </select>
+
+                        <button class="btn-icon-secondary" title="Mais filtros">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="table" title="Visualização de tabela">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M3 6h2v2H3V6zm4 0h2v2H7V6zm4 0h2v2h-2V6zm4 0h2v2h-2V6zM3 10h2v2H3v-2zm4 0h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zM3 14h2v2H3v-2zm4 0h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zM3 18h2v2H3v-2zm4 0h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"></path>
+                            </svg>
+                        </button>
+                        <button class="view-btn" data-view="cards" title="Visualização de cards">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M5 3h4v4H5V3zm6 0h4v4h-4V3zm6 0h4v4h-4V3zM5 9h4v4H5V9zm6 0h4v4h-4V9zm6 0h4v4h-4V9zM5 15h4v4H5v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABELA DE TAREFAS (Desktop) -->
+                <div class="table-view-container">
+                    <table class="tasks-table">
+                        <thead>
+                            <tr>
+                                <th class="col-checkbox">
+                                    <input type="checkbox" class="checkbox-input checkbox-all" aria-label="Selecionar todas">
+                                </th>
+                                <th class="col-title">Tarefa</th>
+                                <th class="col-status">Status</th>
+                                <th class="col-priority">Prioridade</th>
+                                <th class="col-date">Data de Vencimento</th>
+                                <th class="col-actions">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td class="col-checkbox">
+                                    <input type="checkbox" class="checkbox-input">
+                                </td>
+                                <td class="col-title">
+                                    <div class="task-cell">
+                                        <h4>Redesenhar interface do dashboard</h4>
+                                        <p>Melhorar UX/UI com base no feedback dos usuários</p>
+                                    </div>
+                                </td>
+                                <td class="col-status">
+                                    <span class="badge badge-pending">Pendente</span>
+                                </td>
+                                <td class="col-priority">
+                                    <span class="priority-label priority-high">Alta</span>
+                                </td>
+                                <td class="col-date">23 de maio, 2024</td>
+                                <td class="col-actions">
+                                    <button class="btn-icon" title="Visualizar" data-action="view-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon" title="Editar" data-action="edit-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr class="table-row">
+                                <td class="col-checkbox">
+                                    <input type="checkbox" class="checkbox-input">
+                                </td>
+                                <td class="col-title">
+                                    <div class="task-cell">
+                                        <h4>Implementar sistema de notificações</h4>
+                                        <p>Desenvolver backend para notificações em tempo real</p>
+                                    </div>
+                                </td>
+                                <td class="col-status">
+                                    <span class="badge badge-in-progress">Em Progresso</span>
+                                </td>
+                                <td class="col-priority">
+                                    <span class="priority-label priority-high">Alta</span>
+                                </td>
+                                <td class="col-date">20 de maio, 2024</td>
+                                <td class="col-actions">
+                                    <button class="btn-icon" title="Visualizar" data-action="view-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon" title="Editar" data-action="edit-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr class="table-row">
+                                <td class="col-checkbox">
+                                    <input type="checkbox" class="checkbox-input" checked>
+                                </td>
+                                <td class="col-title">
+                                    <div class="task-cell completed">
+                                        <h4>Otimizar performance do banco de dados</h4>
+                                        <p>Adicionar índices e otimizar queries lentas</p>
+                                    </div>
+                                </td>
+                                <td class="col-status">
+                                    <span class="badge badge-completed">Concluída</span>
+                                </td>
+                                <td class="col-priority">
+                                    <span class="priority-label priority-medium">Média</span>
+                                </td>
+                                <td class="col-date">15 de maio, 2024</td>
+                                <td class="col-actions">
+                                    <button class="btn-icon" title="Visualizar" data-action="view-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon" title="Editar" data-action="edit-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr class="table-row">
+                                <td class="col-checkbox">
+                                    <input type="checkbox" class="checkbox-input">
+                                </td>
+                                <td class="col-title">
+                                    <div class="task-cell">
+                                        <h4>Testar casos de uso críticos</h4>
+                                        <p>Realizar testes manuais de funcionalidades principais</p>
+                                    </div>
+                                </td>
+                                <td class="col-status">
+                                    <span class="badge badge-pending">Pendente</span>
+                                </td>
+                                <td class="col-priority">
+                                    <span class="priority-label priority-low">Baixa</span>
+                                </td>
+                                <td class="col-date">25 de maio, 2024</td>
+                                <td class="col-actions">
+                                    <button class="btn-icon" title="Visualizar" data-action="view-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon" title="Editar" data-action="edit-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- VISUALIZAÇÃO DE CARDS (Mobile) -->
+                <div class="cards-view-container hidden">
+                    <div class="tasks-cards">
+                        <div class="task-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Redesenhar interface do dashboard</h3>
+                                <span class="badge badge-pending">Pendente</span>
+                            </div>
+                            <p class="card-description">Melhorar UX/UI com base no feedback dos usuários</p>
+                            <div class="card-meta">
+                                <span class="priority-label priority-high">Alta</span>
+                                <span class="card-date">23 de maio</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-icon" title="Editar" data-action="edit-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                                <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Implementar sistema de notificações</h3>
+                                <span class="badge badge-in-progress">Em Progresso</span>
+                            </div>
+                            <p class="card-description">Desenvolver backend para notificações em tempo real</p>
+                            <div class="card-meta">
+                                <span class="priority-label priority-high">Alta</span>
+                                <span class="card-date">20 de maio</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-icon" title="Editar" data-action="edit-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                                <button class="btn-icon btn-icon-danger" title="Deletar" data-action="delete-task">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGINAÇÃO -->
+                <div class="pagination">
+                    <button class="btn-pagination" disabled>← Anterior</button>
+                    <div class="pagination-info">
+                        <span>Página <strong>1</strong> de <strong>3</strong></span>
+                        <select class="pagination-select">
+                            <option value="10">10 por página</option>
+                            <option value="20" selected>20 por página</option>
+                            <option value="50">50 por página</option>
+                        </select>
+                    </div>
+                    <button class="btn-pagination">Próximo →</button>
+                </div>
+            </section>
+
+            <!-- ESTADO VAZIO -->
+            <section class="empty-state hidden">
+                <div class="empty-content">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" fill="none" stroke-width="1.5">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="empty-title">Nenhuma tarefa encontrada</h3>
+                    <p class="empty-message">Crie uma nova tarefa para começar a gerenciar seu trabalho</p>
+                    <button class="btn btn-primary" data-action="new-task">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                        </svg>
+                        Criar Primeira Tarefa
+                    </button>
+                </div>
+            </section>
+
+            <!-- ESTADO DE CARREGAMENTO -->
+            <section class="loading-state hidden">
+                <div class="skeleton-container">
+                    <div class="skeleton-header"></div>
+                    <div class="skeleton-row">
+                        <div class="skeleton-cell skeleton-checkbox"></div>
+                        <div class="skeleton-cell skeleton-large"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                    </div>
+                    <div class="skeleton-row">
+                        <div class="skeleton-cell skeleton-checkbox"></div>
+                        <div class="skeleton-cell skeleton-large"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                    </div>
+                    <div class="skeleton-row">
+                        <div class="skeleton-cell skeleton-checkbox"></div>
+                        <div class="skeleton-cell skeleton-large"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                        <div class="skeleton-cell"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL / PAINEL LATERAL DE FORMULÁRIO -->
+    <div class="modal-overlay hidden" data-modal-id="task-form">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Nova Tarefa</h2>
+                <button class="modal-close" data-action="close-modal" aria-label="Fechar modal">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form class="task-form" data-form-id="task-form">
+                <div class="form-group">
+                    <label for="task-title" class="form-label">
+                        Título da Tarefa
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="task-title" name="title" class="form-input" placeholder="Digite o título da tarefa" required>
+                    <p class="form-hint">Descreva brevemente o objetivo da tarefa</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-description" class="form-label">
+                        Descrição
+                    </label>
+                    <textarea id="task-description" name="description" class="form-textarea" placeholder="Digite uma descrição detalhada (opcional)" rows="4"></textarea>
+                    <p class="form-hint">Forneça detalhes adicionais sobre a tarefa</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-status" class="form-label">
+                            Status
+                            <span class="required">*</span>
+                        </label>
+                        <select id="task-status" name="status" class="form-select" required>
+                            <option value="">Selecione um status</option>
+                            <option value="pending" selected>Pendente</option>
+                            <option value="in-progress">Em Progresso</option>
+                            <option value="completed">Concluída</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority" class="form-label">
+                            Prioridade
+                        </label>
+                        <select id="task-priority" name="priority" class="form-select">
+                            <option value="">Selecione uma prioridade</option>
+                            <option value="low">Baixa</option>
+                            <option value="medium" selected>Média</option>
+                            <option value="high">Alta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-due-date" class="form-label">
+                            Data de Vencimento
+                        </label>
+                        <input type="date" id="task-due-date" name="due_date" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-assigned" class="form-label">
+                            Atribuído a
+                        </label>
+                        <select id="task-assigned" name="assigned_to" class="form-select">
+                            <option value="">Selecione um usuário</option>
+                            <option value="1">João Silva</option>
+                            <option value="2">Maria Santos</option>
+                            <option value="3">Carlos Oliveira</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                        </svg>
+                        Salvar Tarefa
+                    </button>
+                    <button type="reset" class="btn btn-secondary" data-action="cancel-form">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST / NOTIFICAÇÕES -->
+    <div class="toast-container">
+        <div class="toast hidden" data-toast-id="success">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path>
+            </svg>
+            <span>Operação realizada com sucesso!</span>
+        </div>
+
+        <div class="toast hidden toast-error" data-toast-id="error">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+            </svg>
+            <span>Ocorreu um erro. Tente novamente.</span>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
